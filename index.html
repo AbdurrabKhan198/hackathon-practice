@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoEdu - Gamified Environmental Education</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top shadow-sm py-3" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <i class="fas fa-leaf me-2"></i>EcoEdu
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item mx-2">
+                        <a class="nav-link position-relative" href="#features">
+                            <i class="fas fa-star me-1 d-none d-md-inline"></i>Features
+                            <span class="nav-underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link position-relative" href="#how-it-works">
+                            <i class="fas fa-cogs me-1 d-none d-md-inline"></i>How It Works
+                            <span class="nav-underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link position-relative" href="#testimonials">
+                            <i class="fas fa-quote-left me-1 d-none d-md-inline"></i>Testimonials
+                            <span class="nav-underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a href="login.html" class="btn btn-light btn-login text-success fw-bold px-4 py-2 d-flex align-items-center">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login / Sign Up
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="bg-success bg-opacity-10 py-5">
+            <div class="container py-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-5 mb-lg-0">
+                        <h1 class="display-4 fw-bold text-success mb-4">Learn, Play, and Save the Planet</h1>
+                        <p class="lead text-muted mb-4">Join thousands of students in our gamified environmental education platform. Complete challenges, earn points, and make a real difference in the world.</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <div id="guestButtons">
+                                <a href="login.html" class="btn btn-success btn-lg px-4">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Get Started
+                                </a>
+                                <a href="#features" class="btn btn-outline-success btn-lg px-4">
+                                    <i class="fas fa-info-circle me-2"></i>Learn More
+                                </a>
+                            </div>
+                            <div id="userButtons" style="display: none;">
+                                <a href="dashboard.html" class="btn btn-success btn-lg px-4">
+                                    <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                                </a>
+                                <a href="#features" class="btn btn-outline-success btn-lg px-4">
+                                    <i class="fas fa-star me-2"></i>View Features
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="https://img.freepik.com/free-vector/eco-friendly-concept-illustration_114360-1507.jpg" alt="Eco Education" class="img-fluid rounded-3 shadow">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-5">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-success">Why Choose EcoEdu?</h2>
+                    <p class="lead text-muted">Discover the benefits of learning with our platform</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm hover-shadow">
+                            <div class="card-body text-center p-4">
+                                <div class="icon-box bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-leaf fa-2x"></i>
+                                </div>
+                                <h3 class="h4 mb-3">Interactive Learning</h3>
+                                <p class="text-muted mb-0">Engage with fun, interactive content that makes learning about the environment exciting and memorable.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm hover-shadow">
+                            <div class="card-body text-center p-4">
+                                <div class="icon-box bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-trophy fa-2x"></i>
+                                </div>
+                                <h3 class="h4 mb-3">Earn Rewards</h3>
+                                <p class="text-muted mb-0">Complete challenges and quizzes to earn points, unlock achievements, and track your progress.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm hover-shadow">
+                            <div class="card-body text-center p-4">
+                                <div class="icon-box bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-users fa-2x"></i>
+                                </div>
+                                <h3 class="h4 mb-3">Join a Community</h3>
+                                <p class="text-muted mb-0">Connect with other eco-conscious students and see how you rank on the leaderboard.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-5 bg-light">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-success">How It Works</h2>
+                    <p class="lead text-muted">Start your eco-journey in just a few simple steps</p>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 border-0 bg-white text-center p-4 rounded-3 shadow-sm">
+                            <div class="step-number bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 mx-auto" style="width: 60px; height: 60px;">
+                                <span class="h4 mb-0">1</span>
+                            </div>
+                            <h3 class="h4 mb-3">Sign Up</h3>
+                            <p class="text-muted">Create your free account to get started with EcoEdu.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 border-0 bg-white text-center p-4 rounded-3 shadow-sm">
+                            <div class="step-number bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 mx-auto" style="width: 60px; height: 60px;">
+                                <span class="h4 mb-0">2</span>
+                            </div>
+                            <h3 class="h4 mb-3">Complete Tasks</h3>
+                            <p class="text-muted">Take on eco-friendly challenges in your daily life.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 border-0 bg-white text-center p-4 rounded-3 shadow-sm">
+                            <div class="step-number bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 mx-auto" style="width: 60px; height: 60px;">
+                                <span class="h4 mb-0">3</span>
+                            </div>
+                            <h3 class="h4 mb-3">Earn Points</h3>
+                            <p class="text-muted">Get rewarded for your environmental actions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 border-0 bg-white text-center p-4 rounded-3 shadow-sm">
+                            <div class="step-number bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 mx-auto" style="width: 60px; height: 60px;">
+                                <span class="h4 mb-0">4</span>
+                            </div>
+                            <h3 class="h4 mb-3">Make a Difference</h3>
+                            <p class="text-muted">Contribute to a more sustainable future.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-5">
+                    <a href="login.html" class="btn btn-success btn-lg px-4">Start Your Eco Journey</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-success text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3"><i class="fas fa-leaf me-2"></i>EcoEdu</h5>
+                    <p>Empowering the next generation to create a sustainable future through gamified environmental education.</p>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Features</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">How It Works</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="fw-bold mb-3">Resources</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Blog</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Help Center</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">FAQs</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="fw-bold mb-3">Contact Us</h6>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> info@ecoedu.com</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Green St, Eco City</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-white-50">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 EcoEdu. All rights reserved. Made with ❤️ for a greener planet</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="btn btn-success btn-lg rounded-circle shadow back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+    
+    <script>
+        // Check if user is logged in (in a real app, this would check a session or token)
+        const user = JSON.parse(localStorage.getItem('ecoEduUser')) || null;
+        
+        // Show appropriate buttons based on login status
+        document.addEventListener('DOMContentLoaded', function() {
+            const guestButtons = document.getElementById('guestButtons');
+            const userButtons = document.getElementById('userButtons');
+            
+            if (user) {
+                // User is logged in
+                if (guestButtons) guestButtons.style.display = 'none';
+                if (userButtons) userButtons.style.display = 'block';
+                
+                // Update navigation to show user info
+                const usernameElements = document.querySelectorAll('.username');
+                usernameElements.forEach(el => {
+                    if (user.name) el.textContent = user.name;
+                });
+                
+                // Update points display if available
+                if (user.points) {
+                    const pointsDisplays = document.querySelectorAll('.points-display');
+                    pointsDisplays.forEach(el => {
+                        const pointsSpan = el.querySelector('span:last-child');
+                        if (pointsSpan) pointsSpan.textContent = user.points;
+                    });
+                }
+            } else {
+                // User is not logged in
+                if (guestButtons) guestButtons.style.display = 'block';
+                if (userButtons) userButtons.style.display = 'none';
+            }
+        });
+        
+        // Initialize Bootstrap tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</body>
+</html>

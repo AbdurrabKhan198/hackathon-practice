@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EcoEdu</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top shadow-sm py-3" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <i class="fas fa-leaf me-2"></i>EcoEdu
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item mx-2">
+                        <a class="nav-link position-relative active" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt me-1 d-none d-md-inline"></i>Dashboard
+                            <span class="nav-underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link position-relative" href="tasks.html">
+                            <i class="fas fa-tasks me-1 d-none d-md-inline"></i>Tasks
+                            <span class="nav-underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link position-relative" href="quiz.html">
+                            <i class="fas fa-question-circle me-1 d-none d-md-inline"></i>Quiz
+                            <span class="nav-underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link position-relative" href="badges.html">
+                            <i class="fas fa-award me-1 d-none d-md-inline"></i>Badges
+                            <span class="nav-underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <span class="d-flex align-items-center text-white me-3">
+                            <i class="fas fa-user me-2"></i>
+                            <span class="username">Eco Student</span>
+                        </span>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <span class="points-display d-flex align-items-center bg-white text-success px-3 py-2 rounded-pill shadow-sm">
+                            <i class="fas fa-leaf me-2"></i>
+                            <span class="fw-bold">150</span>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <div class="mb-3 mb-md-0">
+                    <h1>Welcome back, <span class="username">Eco Student</span>! 👋</h1>
+                    <p>Track your eco-journey and see your impact in real-time.</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="index.html" class="btn btn-light btn-login text-success">
+                        <i class="fas fa-home me-2"></i> Back to Home
+                    </a>
+                    <button onclick="handleLogout()" class="btn btn-outline-light">
+                        <i class="fas fa-sign-out-alt me-2"></i> Logout
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Stats Overview -->
+            <div class="dashboard-stats">
+                <div class="stat-card fade-in" style="animation-delay: 0.1s">
+                    <h3>Eco Points</h3>
+                    <p class="points-display">150</p>
+                </div>
+                <div class="stat-card fade-in" style="animation-delay: 0.2s">
+                    <h3>Tasks Completed</h3>
+                    <p class="task-count">8</p>
+                </div>
+                <div class="stat-card fade-in" style="animation-delay: 0.3s">
+                    <h3>Badges Earned</h3>
+                    <p>3/12</p>
+                </div>
+                <div class="stat-card fade-in" style="animation-delay: 0.4s">
+                    <h3>Carbon Saved</h3>
+                    <p>24.5 kg</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-content container">
+        <div class="row g-4">
+            <!-- Left Column -->
+            <div class="col-lg-8">
+                <!-- Quick Stats -->
+                <section class="mb-5">
+                    <h2 class="section-title">Your Progress</h2>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card h-100 shadow-sm border-0">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <div class="position-relative d-inline-block">
+                                            <svg width="120" height="120" viewBox="0 0 44 44" class="text-success" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
+                                                <g fill="none" fill-rule="evenodd" stroke-width="2">
+                                                    <circle cx="22" cy="22" r="19.5" class="text-opacity-25" stroke-opacity="0.2" />
+                                                    <circle cx="22" cy="22" r="19.5" stroke="currentColor" stroke-dasharray="122.522" stroke-dashoffset="30.63" transform="rotate(-90 22 22)" />
+                                                </g>
+                                            </svg>
+                                            <div class="position-absolute top-50 start-50 translate-middle">
+                                                <h3 class="mb-0 fw-bold text-success">75%</h3>
+                                                <small class="text-muted">Monthly Goal</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h4 class="h5 mb-3">Monthly Challenge</h4>
+                                    <p class="text-muted mb-0">Complete 12 more tasks to reach your monthly goal!</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100 shadow-sm border-0">
+                                <div class="card-body">
+                                    <h4 class="h5 mb-4">Eco Impact</h4>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 text-success me-3">
+                                            <i class="fas fa-leaf fa-2x"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span>Carbon Footprint</span>
+                                                <span class="fw-bold">-24.5 kg</span>
+                                            </div>
+                                            <div class="progress" style="height: 8px;">
+                                                <div class="progress-bar bg-success" role="progressbar" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 text-info me-3">
+                                            <i class="fas fa-tint fa-2x"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span>Water Saved</span>
+                                                <span class="fw-bold">120L</span>
+                                            </div>
+                                            <div class="progress" style="height: 8px;">
+                                                <div class="progress-bar bg-info" role="progressbar" style="width: 45%;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0 text-warning me-3">
+                                            <i class="fas fa-bolt fa-2x"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span>Energy Saved</span>
+                                                <span class="fw-bold">85 kWh</span>
+                                            </div>
+                                            <div class="progress" style="height: 8px;">
+                                                <div class="progress-bar bg-warning" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Activity -->
+                <section class="mb-5">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="section-title mb-0">Recent Activity</h2>
+                        <a href="#" class="btn btn-sm btn-outline-success">View All</a>
+                    </div>
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-0">
+                            <div class="list-group list-group-flush">
+                                <div class="list-group-item border-0 py-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0 me-3">
+                                            <div class="bg-success bg-opacity-10 text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                <i class="fas fa-check"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-0">Completed: "Turn off lights when not in use"</h6>
+                                            <small class="text-muted">+15 points • 2 hours ago</small>
+                                        </div>
+                                        <span class="badge bg-success bg-opacity-10 text-success ms-2">Completed</span>
+                                    </div>
+                                </div>
+                                <div class="list-group-item border-0 py-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0 me-3">
+                                            <div class="bg-warning bg-opacity-10 text-warning rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                <i class="fas fa-trophy"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-0">Earned badge: "Energy Saver"</h6>
+                                            <small class="text-muted">+50 points • 5 hours ago</small>
+                                        </div>
+                                        <span class="badge bg-warning bg-opacity-10 text-warning ms-2">Achievement</span>
+                                    </div>
+                                </div>
+                                <div class="list-group-item border-0 py-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0 me-3">
+                                            <div class="bg-info bg-opacity-10 text-info rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                <i class="fas fa-bolt"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-0">New task available: "Unplug electronics when not in use"</h6>
+                                            <small class="text-muted">20 points • 1 day ago</small>
+                                        </div>
+                                        <span class="badge bg-info bg-opacity-10 text-info ms-2">New</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-lg-4">
+                <!-- Quick Actions -->
+                <section class="mb-5">
+                    <h2 class="section-title">Quick Actions</h2>
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <a href="tasks.html" class="btn btn-primary w-100 mb-3 d-flex align-items-center justify-content-between">
+                                <span><i class="fas fa-tasks me-2"></i> View All Tasks</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                            <a href="quiz.html" class="btn btn-success w-100 mb-3 d-flex align-items-center justify-content-between">
+                                <span><i class="fas fa-question-circle me-2"></i> Take a Quiz</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                            <a href="badges.html" class="btn btn-outline-primary w-100 mb-3 d-flex align-items-center justify-content-between">
+                                <span><i class="fas fa-award me-2"></i> View Badges</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-success w-100 d-flex align-items-center justify-content-between">
+                                <span><i class="fas fa-leaf me-2"></i> Eco Tips</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Upcoming Challenges -->
+                <section class="mb-5">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="section-title mb-0">Upcoming Challenges</h2>
+                        <a href="#" class="btn btn-sm btn-outline-success">View All</a>
+                    </div>
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="flex-shrink-0 me-3">
+                                    <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-2">
+                                        <i class="fas fa-calendar-alt"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Plastic-Free Week</h6>
+                                    <p class="small text-muted mb-0">Starts in 3 days • 500 points</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="flex-shrink-0 me-3">
+                                    <div class="bg-success bg-opacity-10 text-success rounded-3 p-2">
+                                        <i class="fas fa-bicycle"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Bike to Work Challenge</h6>
+                                    <p class="small text-muted mb-0">Starts next week • 300 points</p>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-outline-primary w-100 mt-2">Join Challenge</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Tips -->
+                <section>
+                    <h2 class="section-title">Eco Tip of the Day</h2>
+                    <div class="card shadow-sm border-0 bg-success text-white">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start">
+                                <div class="flex-shrink-0 me-3">
+                                    <i class="fas fa-lightbulb fa-2x text-warning"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-white">Save Water</h5>
+                                    <p class="mb-0">Turn off the tap while brushing your teeth and save up to 6 liters of water per minute!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-success text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="text-white mb-3">EcoEdu</h5>
+                    <p>Empowering the next generation to create a sustainable future through education and action.</p>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5 class="text-white mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="dashboard.html" class="text-white-50 text-decoration-none">Dashboard</a></li>
+                        <li class="mb-2"><a href="tasks.html" class="text-white-50 text-decoration-none">Tasks</a></li>
+                        <li class="mb-2"><a href="quiz.html" class="text-white-50 text-decoration-none">Quizzes</a></li>
+                        <li><a href="badges.html" class="text-white-50 text-decoration-none">Badges</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white mb-3">Resources</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Eco Tips</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Learning Materials</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Success Stories</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white mb-3">Contact Us</h5>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> info@ecoedu.com</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Green Street, Eco City</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-white-50">
+            </div>
+            <hr class="my-4 bg-white-50">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 EcoEdu. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+    
+    <script>
+        // Check if user is logged in (in a real app, this would check a session or token)
+        const user = JSON.parse(localStorage.getItem('ecoEduUser')) || {
+            name: 'Eco Student',
+            points: 150,
+            completedTasks: [],
+            badges: ['Eco Learner'],
+            quizTaken: false
+        };
+        
+        // Update user info on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update username display
+            const usernameElements = document.querySelectorAll('.username');
+            usernameElements.forEach(el => {
+                if (user.name) el.textContent = user.name;
+            });
+            
+            // Update points display
+            if (user.points) {
+                const pointsDisplays = document.querySelectorAll('.points-display');
+                pointsDisplays.forEach(el => {
+                    el.textContent = user.points;
+                });
+            }
+            
+            // Update tasks completed count
+            if (user.completedTasks) {
+                const taskCountElements = document.querySelectorAll('.task-count');
+                taskCountElements.forEach(el => {
+                    el.textContent = user.completedTasks.length;
+                });
+            }
+        });
+        
+        // Initialize Bootstrap tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+        
+        // Simple login/logout functionality for demo
+        function handleLogout() {
+            localStorage.removeItem('ecoEduUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Quiz - EcoEdu</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .quiz-progress {
+            margin: 1.5rem 0;
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .quiz-complete {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+        
+        .quiz-complete i {
+            font-size: 4rem;
+            color: #4caf50;
+            margin-bottom: 1rem;
+        }
+        
+        .score-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top shadow-sm py-3" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <i class="fas fa-leaf me-2"></i>EcoEdu
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item mx-2">
+                        <a class="nav-link position-relative" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt me-1 d-none d-md-inline"></i>Dashboard
+                            <span class="nav-underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link position-relative" href="tasks.html">
+                            <i class="fas fa-tasks me-1 d-none d-md-inline"></i>Tasks
+                            <span class="nav-underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link position-relative active" href="quiz.html">
+                            <i class="fas fa-question-circle me-1 d-none d-md-inline"></i>Quiz
+                            <span class="nav-underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link position-relative" href="badges.html">
+                            <i class="fas fa-award me-1 d-none d-md-inline"></i>Badges
+                            <span class="nav-underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <span class="d-flex align-items-center text-white me-3">
+                            <i class="fas fa-user me-2"></i>
+                            <span class="username">Eco Student</span>
+                        </span>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <span class="points-display d-flex align-items-center bg-white text-success px-3 py-2 rounded-pill shadow-sm">
+                            <i class="fas fa-leaf me-2"></i>
+                            <span class="fw-bold">150</span>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding: 2rem 0;">
+        <div style="margin-bottom: 2rem;">
+            <h1>Environmental Knowledge Quiz</h1>
+            <p style="color: #666;">Test your environmental knowledge and earn points for correct answers!</p>
+            <div class="quiz-progress">
+                <div class="progress-bar" id="quizProgress"></div>
+            </div>
+        </div>
+        
+        <div id="quizContainer">
+            <!-- Quiz content will be populated by JavaScript -->
+            <div class="card" style="text-align: center; padding: 2rem;">
+                <p>Loading quiz...</p>
+            </div>
+        </div>
+        
+        <div id="quizComplete" class="quiz-complete">
+            <i class="fas fa-check-circle"></i>
+            <h2>Quiz Completed!</h2>
+            <div class="score-display">Your Score: <span id="quizScore">0</span>/50</div>
+            <p>Great job! You've earned <strong><span id="pointsEarned">0</span> points</strong> for completing this quiz.</p>
+            <a href="dashboard.html" class="btn" style="margin-top: 1rem;">Back to Dashboard</a>
+        </div>
+        
+        <div class="card" style="margin-top: 2rem; background: #e3f2fd; border-left: 4px solid #2196f3;">
+            <h3><i class="fas fa-info-circle" style="color: #2196f3; margin-right: 0.5rem;"></i> Tips for Success</h3>
+            <p>Read each question carefully and think about what you've learned about environmental conservation. Don't worry if you don't know all the answers - you'll learn something new with each attempt!</p>
+        </div>
+    </main>
+
+    <footer style="background-color: var(--primary-color); color: white; padding: 2rem 0; margin-top: 4rem;">
+        <div class="container" style="text-align: center;">
+            <p>&copy; 2025 EcoEdu. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+    
+    <script>
+        // Initialize Bootstrap tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+    </script>
+</body>
+</html>
